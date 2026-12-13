@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DİM Bal Kalkulyatoru və İxtisas Bələdçisi</title>
+  <meta name="description" content="DİM 9 və 11-ci sinif buraxılış, I-IV qrup blok imtahanı bal hesablama kalkulyatoru və universitet ixtisaslarının keçid balları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Üst Reklam Yeri (Adsterra / Monetag 728x90 Banner üçün) -->
+  <div class="ad-slot ad-top" id="ad-top-banner">
+    <span>Reklam sahəsi (728x90)</span>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-badge">DİM</span>
+        <span class="logo-text">Abituriyent<strong>.az</strong></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#calculator">Bal Kalkulyatoru</a>
+        <a href="#specialties">Keçid Balları</a>
+        <a href="#rules">Hesablama Qaydası</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + İmtahan Geri Sayım -->
+    <section class="hero">
+      <div class="hero-info">
+        <span class="pill">Rəsmi DİM Modeli əsasında</span>
+        <h1>İmtahan balını dəqiq hesabla, uyğun ixtisasları tap</h1>
+        <p>Buraxılış (300 bal) və qəbul imtahanı (400 bal) nəticələrini DİM-in rəsmi qiymətləndirmə meyarları ilə hesabla.</p>
+      </div>
+
+      <div class="countdown-card">
+        <div class="cd-header">
+          <span class="cd-dot"></span>
+          <span>Növbəti İmtahana Qalan Vaxt</span>
+        </div>
+        <select id="exam-select" class="cd-select" aria-label="İmtahan seçin">
+          <option value="2027-03-07T11:00:00">11-ci sinif Buraxılış İmtahanı (Mart)</option>
+          <option value="2027-04-18T11:00:00">9-cu sinif Buraxılış İmtahanı (Aprel)</option>
+          <option value="2027-05-23T11:00:00">Blok İmtahanı — I Cəhd (May)</option>
+          <option value="2027-07-04T11:00:00">Blok İmtahanı — II Cəhd (İyul)</option>
+        </select>
+        <div class="cd-timer" id="countdown">
+          <div class="cd-box"><strong id="cd-days">00</strong><span>Gün</span></div>
+          <div class="cd-box"><strong id="cd-hours">00</strong><span>Saat</span></div>
+          <div class="cd-box"><strong id="cd-mins">00</strong><span>Dəq</span></div>
+          <div class="cd-box"><strong id="cd-secs">00</strong><span>San</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bal Kalkulyatoru Bölməsi -->
+    <section id="calculator" class="card section-block">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="buraxilis11">11-ci Sinif Buraxılış (300)</button>
+        <button class="tab-btn" data-tab="blok">Blok İmtahanı I–IV Qrup (400)</button>
+        <button class="tab-btn" data-tab="buraxilis9">9-cu Sinif Buraxılış (300)</button>
+      </div>
+
+      <!-- TAB 1: 11-ci Sinif Buraxılış -->
+      <div class="tab-panel active" id="tab-buraxilis11">
+        <div class="panel-header">
+          <h2>11-ci Sinif Buraxılış İmtahanı</h2>
+          <p>DİM-in rəsmi düsturu üzrə maksimum 300 bal. Açıq tipli tapşırıqların balları rəsmi meyarlara əsasən hesablanır.</p>
+        </div>
+
+        <div class="subjects-grid">
+          <!-- Azərbaycan dili -->
+          <div class="subject-box">
+            <h3>Azərbaycan dili <span class="max-tag">Maks: 100 bal</span></h3>
+            <div class="input-row">
+              <label>Qapalı sual doğru (maks. 20)</label>
+              <input type="number" id="b11-az-q" min="0" max="20" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı/Açıq tapşırıq balı (maks. 10 bal)</label>
+              <input type="number" id="b11-az-a" min="0" max="10" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <!-- Riyaziyyat -->
+          <div class="subject-box">
+            <h3>Riyaziyyat <span class="max-tag">Maks: 100 bal</span></h3>
+            <div class="input-row">
+              <label>Qapalı sual doğru (maks. 13)</label>
+              <input type="number" id="b11-riy-q" min="0" max="13" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Kodlaşdırılan açıq doğru (maks. 5)</label>
+              <input type="number" id="b11-riy-k" min="0" max="5" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Ətraflı yazılı tapşırıq balı (maks. 7 bal)</label>
+              <input type="number" id="b11-riy-y" min="0" max="7" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <!-- Xarici dil -->
+          <div class="subject-box">
+            <h3>Xarici dil <span class="max-tag">Maks: 100 bal</span></h3>
+            <div class="input-row">
+              <label>Qapalı sual doğru (maks. 23)</label>
+              <input type="number" id="b11-xd-q" min="0" max="23" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı tapşırıq balı (maks. 7 bal)</label>
+              <input type="number" id="b11-xd-y" min="0" max="7" step="0.5" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-footer">
+          <button class="btn-primary" onclick="calcBuraxilis11()">Buraxılış Balını Hesabla</button>
+          <button class="btn-ghost" onclick="resetInputs('tab-buraxilis11')">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: Blok İmtahanı -->
+      <div class="tab-panel" id="tab-blok">
+        <div class="panel-header">
+          <h2>Qəbul (Blok) İmtahanı — I, II, III, IV Qruplar</h2>
+          <p>Hər fənn üzrə 22 qapalı (4 səhv 1 düzü aparır), 5 kodlaşdırılan açıq və 3 ətraflı yazılı sual (cəmi 30 sual).</p>
+        </div>
+
+        <div class="group-selector">
+          <label for="group-select">İxtisas qrupunu seçin:</label>
+          <select id="group-select" onchange="updateBlokLabels()">
+            <option value="1">I Qrup (Riyaziyyat, Fizika, Kimya/İnformatika)</option>
+            <option value="2">II Qrup (Riyaziyyat, Coğrafiya, Tarix)</option>
+            <option value="3">III Qrup (Azərbaycan dili, Tarix, Ədəbiyyat)</option>
+            <option value="4">IV Qrup (Biologiya, Kimya, Fizika)</option>
+          </select>
+        </div>
+
+        <div class="subjects-grid">
+          <!-- 1-ci fənn (Əmsal 1.5 - Maks 150) -->
+          <div class="subject-box">
+            <h3><span id="sub1-name">Riyaziyyat</span> <span class="max-tag">Əmsal 1.5 • Maks 150</span></h3>
+            <div class="input-row">
+              <label>Qapalı doğru (maks. 22)</label>
+              <input type="number" id="blk-1-qd" min="0" max="22" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Qapalı səhv (maks. 22)</label>
+              <input type="number" id="blk-1-qs" min="0" max="22" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Kodlaşdırılan açıq doğru (maks. 5)</label>
+              <input type="number" id="blk-1-ad" min="0" max="5" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı tapşırıq (3 sual, cəmi maks. 6 bal)</label>
+              <input type="number" id="blk-1-yb" min="0" max="6" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <!-- 2-ci fənn (Əmsal 1.5 - Maks 150) -->
+          <div class="subject-box">
+            <h3><span id="sub2-name">Fizika</span> <span class="max-tag">Əmsal 1.5 • Maks 150</span></h3>
+            <div class="input-row">
+              <label>Qapalı doğru (maks. 22)</label>
+              <input type="number" id="blk-2-qd" min="0" max="22" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Qapalı səhv (maks. 22)</label>
+              <input type="number" id="blk-2-qs" min="0" max="22" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Kodlaşdırılan açıq doğru (maks. 5)</label>
+              <input type="number" id="blk-2-ad" min="0" max="5" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı tapşırıq (3 sual, cəmi maks. 6 bal)</label>
+              <input type="number" id="blk-2-yb" min="0" max="6" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <!-- 3-cü fənn (Əmsal 1.0 - Maks 100) -->
+          <div class="subject-box">
+            <h3><span id="sub3-name">Kimya / İnformatika</span> <span class="max-tag">Əmsal 1.0 • Maks 100</span></h3>
+            <div class="input-row">
+              <label>Qapalı doğru (maks. 22)</label>
+              <input type="number" id="blk-3-qd" min="0" max="22" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Qapalı səhv (maks. 22)</label>
+              <input type="number" id="blk-3-qs" min="0" max="22" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Kodlaşdırılan açıq doğru (maks. 5)</label>
+              <input type="number" id="blk-3-ad" min="0" max="5" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı tapşırıq (3 sual, cəmi maks. 6 bal)</label>
+              <input type="number" id="blk-3-yb" min="0" max="6" step="0.5" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-footer">
+          <button class="btn-primary" onclick="calcBlok()">Blok və Ümumi Balı Hesabla</button>
+          <button class="btn-ghost" onclick="resetInputs('tab-blok')">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: 9-cu Sinif Buraxılış -->
+      <div class="tab-panel" id="tab-buraxilis9">
+        <div class="panel-header">
+          <h2>9-cu Sinif Buraxılış İmtahanı</h2>
+          <p>Ümumi orta təhsil bazasında (9 illik) buraxılış imtahanı üzrə maksimum 300 bal.</p>
+        </div>
+
+        <div class="subjects-grid">
+          <div class="subject-box">
+            <h3>Azərbaycan dili <span class="max-tag">Maks: 100 bal</span></h3>
+            <div class="input-row">
+              <label>Qapalı sual doğru (maks. 20)</label>
+              <input type="number" id="b9-az-q" min="0" max="20" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı tapşırıq balı (maks. 10 bal)</label>
+              <input type="number" id="b9-az-a" min="0" max="10" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <div class="subject-box">
+            <h3>Riyaziyyat <span class="max-tag">Maks: 100 bal</span></h3>
+            <div class="input-row">
+              <label>Qapalı sual doğru (maks. 15)</label>
+              <input type="number" id="b9-riy-q" min="0" max="15" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Kodlaşdırılan açıq doğru (maks. 6)</label>
+              <input type="number" id="b9-riy-k" min="0" max="6" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı tapşırıq balı (maks. 4 bal)</label>
+              <input type="number" id="b9-riy-y" min="0" max="4" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <div class="subject-box">
+            <h3>Xarici dil <span class="max-tag">Maks: 100 bal</span></h3>
+            <div class="input-row">
+              <label>Qapalı sual doğru (maks. 26)</label>
+              <input type="number" id="b9-xd-q" min="0" max="26" value="0" />
+            </div>
+            <div class="input-row">
+              <label>Yazılı tapşırıq balı (maks. 4 bal)</label>
+              <input type="number" id="b9-xd-y" min="0" max="4" step="0.5" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-footer">
+          <button class="btn-primary" onclick="calcBuraxilis9()">9-cu Sinif Balını Hesabla</button>
+          <button class="btn-ghost" onclick="resetInputs('tab-buraxilis9')">Sıfırla</button>
+        </div>
+      </div>
+
+      <!-- Nəticə Paneli -->
+      <div class="result-banner" id="result-box">
+        <div class="res-item">
+          <span>Buraxılış Balı</span>
+          <strong id="res-buraxilis">0.0</strong>
+        </div>
+        <div class="res-divider">+</div>
+        <div class="res-item">
+          <span>Blok Balı</span>
+          <strong id="res-blok">0.0</strong>
+        </div>
+        <div class="res-divider">=</div>
+        <div class="res-item total">
+          <span>Cəmi Müsabiqə Balı</span>
+          <strong id="res-total">0.0</strong>
+        </div>
+        <button class="btn-secondary" onclick="applyScoreToFilter()">Bu balla ixtisaslara bax ↓</button>
+      </div>
+    </section>
+
+    <!-- Orta Reklam Yeri -->
+    <div class="ad-slot ad-mid" id="ad-mid-banner">
+      <span>Reklam sahəsi (Responsive Banner)</span>
+    </div>
+
+    <!-- İxtisas və Keçid Balları Bölməsi -->
+    <section id="specialties" class="card section-block">
+      <div class="panel-header">
+        <h2>Universitet və İxtisas Keçid Balları</h2>
+        <p>DİM-in rəsmi "Abituriyent" jurnalı göstəricilərinə əsasən balına uyğun ixtisasları süzgəcdən keçir.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-field">
+          <label>Qrup</label>
+          <select id="filter-group" onchange="filterSpecialties()">
+            <option value="all">Bütün Qruplar</option>
+            <option value="1">I Qrup</option>
+            <option value="2">II Qrup</option>
+            <option value="3">III Qrup</option>
+            <option value="4">IV Qrup</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label>Maksimum Balın</label>
+          <input type="number" id="filter-score" placeholder="Məs: 540" min="0" max="700" oninput="filterSpecialties()" />
+        </div>
+
+        <div class="filter-field">
+          <label>Təhsil Forması</label>
+          <select id="filter-type" onchange="filterSpecialties()">
+            <option value="all">Hamısı (DS və Ödənişli)</option>
+            <option value="DS">Yalnız Dövlət Sifarişli (Pulsuz)</option>
+            <option value="Odenisli">Yalnız Ödənişli</option>
+          </select>
+        </div>
+
+        <div class="filter-field search-field">
+          <label>Universitet və ya İxtisas axtar</label>
+          <input type="text" id="filter-search" placeholder="Məs: Kompüter, ADNSU, Hüquq..." oninput="filterSpecialties()" />
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Universitet</th>
+              <th>İxtisas</th>
+              <th>Qrup</th>
+              <th>Tədris dili</th>
+              <th>Ödənişli bal</th>
+              <th>Dövlət sifarişli</th>
+            </tr>
+          </thead>
+          <tbody id="spec-tbody"></tbody>
+        </table>
+      </div>
+      <p class="table-note">* Qeyd: Keçid balları əvvəlki qəbul ilinin müsabiqə nəticələrinə əsasən formalaşmış rəsmi göstəricilərdir. Cari ildə abituriyentlərin nəticələrindən asılı olaraq dəyişə bilər.</p>
+    </section>
+
+    <!-- Rəsmi Hesablama Qaydası İzahı -->
+    <section id="rules" class="card section-block rules-section">
+      <h2>DİM Rəsmi Bal Hesablama Qaydaları</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h4>1. Buraxılış İmtahanı (Maks. 300 bal)</h4>
+          <p>Hər üç fənn (Azərbaycan dili, Riyaziyyat, Xarici dil) üzrə maksimum 100 bal toplanır. Buraxılış imtahanında səhv cavablar doğru cavabların nəticəsinə təsir göstərmir.</p>
+        </div>
+        <div class="rule-card">
+          <h4>2. Blok İmtahanı (Maks. 400 bal)</h4>
+          <p>Hər fənn üzrə 22 qapalı (hər biri 1 bal, 4 səhv 1 düzü aparır), 5 kodlaşdırılan açıq (hər biri 1 bal) və 3 ətraflı yazılı sual (hər biri 0–2 bal arası qiymətləndirilir) təqdim olunur. 1-ci və 2-ci fənlər <strong>1.5</strong>, 3-cü fənn <strong>1.0</strong> əmsalına vurulur.</p>
+        </div>
+        <div class="rule-card">
+          <h4>3. Müsabiqə Şərtləri</h4>
+          <p>Ümumi müsabiqəyə buraxılmaq üçün ümumi balı minimum 200 (bəzi ixtisaslarda 150) və ikinci mərhələ (blok) üzrə balı minimum 100 olmalıdır.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Abituriyent.az — DİM rəsmi qiymətləndirmə qaydaları əsasında hazırlanmış təhsil portalı.</p>
+      <div class="footer-links">
+        <a href="https://dim.gov.az" target="_blank" rel="noopener">DİM Rəsmi Saytı</a>
+        <a href="#calculator">Kalkulyator</a>
+        <a href="#specialties">İxtisaslar</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+  
