@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abituriyent-bal.vercel.app/sitemap.xml
