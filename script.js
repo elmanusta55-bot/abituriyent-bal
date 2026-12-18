@@ -657,4 +657,123 @@ document.addEventListener("DOMContentLoaded", () => {
   if (retry) retry.addEventListener("click", quizRetry);
 });
 
+/* ==================================
+   ABITURIYENT.AZ - AI MUELLIM
+================================== */
+
+(() => {
+  const form = document.getElementById("ai-form");
+  const questionInput = document.getElementById("ai-question");
+  const sendButton = document.getElementById("ai-send-btn");
+  const chat = document.getElementById("ai-chat");
+  const subjectSelect = document.getElementById("ai-subject");
+
+  if (!form || !questionInput || !sendButton || !chat) return;
+
+  let history = [];
+  let busy = false;
+
+  function addMessage(text, role) {
+    const wrapper = document.createElement("div");
+    wrapper.className = `ai-chat-message ${role}`;
+
+    if (role === "assistant") {
+      const avatar = document.createElement("div");
+      avatar.className = "ai-avatar";
+      avatar.textContent = "AI";
+      wrapper.appendChild(avatar);
+    }
+
+    const bubble = document.createElement("div");
+    bubble.className = "ai-message";
+    bubble.textContent = text;
+
+    wrapper.appendChild(bubble);
+    chat.appendChild(wrapper);
+    chat.scrollTop = chat.scrollHeight;
+
+    return wrapper;
+  }
+
+  async function askTeacher(question) {
+    if (busy) return;
+
+    busy = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "Gözlə...";
+
+    addMessage(question, "user");
+
+    const typing = document.createElement("div");
+    typing.className = "ai-typing";
+    typing.textContent = "AI müəllim cavab hazırlayır...";
+    chat.appendChild(typing);
+    chat.scrollTop = chat.scrollHeight;
+
+    const subject = subjectSelect.value;
+
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          subject,
+          question,
+          history: history.slice(-8)
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Cavab almaq mümkün olmadı.");
+      }
+
+      if (!data.answer) {
+        throw new Error("AI boş cavab qaytardı.");
+      }
+
+      history.push(
+        { role: "user", content: question },
+        { role: "assistant", content: data.answer }
+      );
+
+      addMessage(data.answer, "assistant");
+    } catch (error) {
+      addMessage(
+        "Xəta baş verdi: " + error.message +
+        "\nBir az sonra yenidən yoxla.",
+        "assistant"
+      );
+    } finally {
+      typing.remove();
+      busy = false;
+      sendButton.disabled = false;
+      sendButton.textContent = "Göndər ➤";
+      questionInput.focus();
+    }
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const question = questionInput.value.trim();
+
+    if (!question || busy) return;
+
+    questionInput.value = "";
+    askTeacher(question);
+  });
+
+  document.querySelectorAll(".ai-chip").forEach(button => {
+    button.addEventListener("click", () => {
+      questionInput.value = button.dataset.prompt || "";
+      form.requestSubmit();
+    });
+  });
+})();
+
+
 
