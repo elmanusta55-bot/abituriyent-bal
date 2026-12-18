@@ -780,3 +780,139 @@ a:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+/* ONLAYN SINAQ */
+.quiz-start {
+  display: grid;
+  gap: 14px;
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+.quiz-start label {
+  font-weight: 700;
+}
+
+.quiz-start select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+}
+
+.quiz-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.quiz-area,
+.quiz-result {
+  max-width: 700px;
+  margin: 25px auto 5px;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.quiz-progress-track {
+  height: 9px;
+  background: #e8eef7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+#quiz-progress-bar {
+  height: 100%;
+  width: 0;
+  background: #2563eb;
+  border-radius: 20px;
+  transition: width .25s ease;
+}
+
+#quiz-question {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 12px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: .2s;
+  background: #fff;
+}
+
+.quiz-option:hover {
+  border-color: #2563eb;
+  background: #f5f8ff;
+}
+
+.quiz-option.selected {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+}
+
+.quiz-option input {
+  accent-color: #2563eb;
+}
+
+.quiz-actions {
+  margin-top: 22px;
+}
+
+.quiz-actions button,
+.quiz-start button,
+.quiz-result button {
+  width: 100%;
+}
+
+.quiz-result {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.quiz-result-icon {
+  font-size: 48px;
+}
+
+.quiz-final-score {
+  font-size: 42px;
+  font-weight: 800;
+  color: #2563eb;
+  margin: 15px 0;
+}
+
+@media (max-width: 600px) {
+  .quiz-info {
+    flex-direction: column;
+  }
+
+  #quiz-question {
+    font-size: 18px;
+  }
+
+  .quiz-option {
+    padding: 13px;
+  }
+}
