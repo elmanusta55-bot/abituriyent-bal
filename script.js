@@ -429,3 +429,232 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Abituriyent.az sistemi uğurla başladıldı.");
 });
 
+/* =====================================
+   ABITURIYENT.AZ — ONLAYN SINAQ SİSTEMİ
+   ===================================== */
+
+const quizQuestions = {
+  math: [
+    {
+      q: "2x + 5 = 17 tənliyində x neçədir?",
+      a: ["5", "6", "7", "8"],
+      correct: 1
+    },
+    {
+      q: "Üçbucağın iki bucağı 50° və 60°-dirsə, üçüncü bucaq neçədir?",
+      a: ["60°", "70°", "80°", "90°"],
+      correct: 1
+    },
+    {
+      q: "3/4 + 1/4 neçə edir?",
+      a: ["1/2", "1", "3/8", "2"],
+      correct: 1
+    },
+    {
+      q: "5² - 3² ifadəsinin qiyməti neçədir?",
+      a: ["12", "14", "16", "18"],
+      correct: 2
+    },
+    {
+      q: "Avtomobil 2 saata 120 km yol gedir. Sürəti neçə km/saatdır?",
+      a: ["40", "50", "60", "70"],
+      correct: 2
+    }
+  ],
+
+  az: [
+    {
+      q: "Hansı söz isimdir?",
+      a: ["Gözəl", "Kitab", "Qaçmaq", "Sürətlə"],
+      correct: 1
+    },
+    {
+      q: "Hansı söz sifətdir?",
+      a: ["Məktəb", "Oxumaq", "Ağıllı", "Dünən"],
+      correct: 2
+    },
+    {
+      q: "Azərbaycan dilində neçə sait səs var?",
+      a: ["8", "9", "10", "11"],
+      correct: 1
+    },
+    {
+      q: "Hansı söz mürəkkəb sözdür?",
+      a: ["Dəftər", "Ayaqqabı", "Qələm", "Su"],
+      correct: 1
+    },
+    {
+      q: "Hansı cümlə sual cümləsidir?",
+      a: [
+        "Mən məktəbə gedirəm.",
+        "Bu gün hava gözəldir.",
+        "Sən dərsini hazırladınmı?",
+        "Kitabı oxu."
+      ],
+      correct: 2
+    }
+  ],
+
+  english: [
+    {
+      q: "She ___ to school every day.",
+      a: ["go", "going", "goes", "gone"],
+      correct: 2
+    },
+    {
+      q: "What is the past form of 'go'?",
+      a: ["Goed", "Went", "Gone", "Going"],
+      correct: 1
+    },
+    {
+      q: "What is the opposite of 'hot'?",
+      a: ["Warm", "Cold", "Big", "Fast"],
+      correct: 1
+    },
+    {
+      q: "I have lived here ___ 2020.",
+      a: ["for", "at", "since", "on"],
+      correct: 2
+    },
+    {
+      q: "What is the plural of 'child'?",
+      a: ["Childs", "Childes", "Children", "Childrens"],
+      correct: 2
+    }
+  ]
+};
+
+let quizList = [];
+let quizIndex = 0;
+let quizAnswers = [];
+let quizSelected = null;
+
+function quizStart() {
+  const subject = document.getElementById("quiz-subject").value;
+
+  quizList = quizQuestions[subject].slice();
+  quizIndex = 0;
+  quizAnswers = [];
+  quizSelected = null;
+
+  document.getElementById("quiz-start").hidden = true;
+  document.getElementById("quiz-result").hidden = true;
+  document.getElementById("quiz-area").hidden = false;
+
+  quizRenderQuestion();
+}
+
+function quizRenderQuestion() {
+  const question = quizList[quizIndex];
+
+  document.getElementById("quiz-progress").textContent =
+    `Sual ${quizIndex + 1} / ${quizList.length}`;
+
+  document.getElementById("quiz-score-live").textContent =
+    `${quizAnswers.filter((answer, index) =>
+      answer === quizList[index].correct
+    ).length} düzgün`;
+
+  document.getElementById("quiz-progress-bar").style.width =
+    `${((quizIndex + 1) / quizList.length) * 100}%`;
+
+  document.getElementById("quiz-question").textContent = question.q;
+
+  const options = document.getElementById("quiz-options");
+  options.replaceChildren();
+
+  quizSelected = null;
+
+  question.a.forEach((answer, index) => {
+    const label = document.createElement("label");
+    label.className = "quiz-option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "quiz-answer";
+    radio.value = index;
+
+    const text = document.createElement("span");
+    text.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+
+    radio.addEventListener("change", () => {
+      quizSelected = index;
+
+      options.querySelectorAll(".quiz-option").forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      label.classList.add("selected");
+      document.getElementById("quiz-next-btn").disabled = false;
+    });
+
+    label.append(radio, text);
+    options.appendChild(label);
+  });
+
+  const nextButton = document.getElementById("quiz-next-btn");
+  nextButton.disabled = true;
+
+  nextButton.textContent =
+    quizIndex === quizList.length - 1
+      ? "Nəticəni göstər"
+      : "Növbəti sual";
+}
+
+function quizNext() {
+  if (quizSelected === null) return;
+
+  quizAnswers[quizIndex] = quizSelected;
+
+  if (quizIndex < quizList.length - 1) {
+    quizIndex++;
+    quizRenderQuestion();
+  } else {
+    quizFinish();
+  }
+}
+
+function quizFinish() {
+  const correct = quizAnswers.filter(
+    (answer, index) => answer === quizList[index].correct
+  ).length;
+
+  const wrong = quizList.length - correct;
+  const percent = Math.round((correct / quizList.length) * 100);
+
+  document.getElementById("quiz-area").hidden = true;
+  document.getElementById("quiz-result").hidden = false;
+
+  document.getElementById("quiz-final-score").textContent =
+    `${correct} / ${quizList.length}`;
+
+  let message = "";
+
+  if (percent === 100) {
+    message = "Möhtəşəm! Bütün sualları düzgün cavablandırdın! 🏆";
+  } else if (percent >= 60) {
+    message = "Yaxşı nəticə! Bir az da çalış və daha yüksək nəticə qazan.";
+  } else {
+    message = "Narahat olma! Mövzuları təkrar et və yenidən sına.";
+  }
+
+  document.getElementById("quiz-message").textContent =
+    `${message} Düzgün: ${correct}, səhv: ${wrong}. Nəticə: ${percent}%.`;
+}
+
+function quizRetry() {
+  document.getElementById("quiz-result").hidden = true;
+  document.getElementById("quiz-start").hidden = false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const start = document.getElementById("quiz-start-btn");
+  const next = document.getElementById("quiz-next-btn");
+  const retry = document.getElementById("quiz-retry-btn");
+
+  if (start) start.addEventListener("click", quizStart);
+  if (next) next.addEventListener("click", quizNext);
+  if (retry) retry.addEventListener("click", quizRetry);
+});
+
+
