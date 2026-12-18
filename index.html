@@ -313,6 +313,64 @@
         <button class="btn-secondary" onclick="applyScoreToFilter()">Bu balla ixtisaslara bax ↓</button>
       </div>
     </section>
+    
+<!-- ONLAYN SINAQ İMTAHANI -->
+<section id="online-test" class="card section-block">
+  <div class="panel-header">
+    <h2>📝 Onlayn Sınaq İmtahanı</h2>
+    <p>Fənnini seç, sualları cavablandır və biliyini yoxla.</p>
+  </div>
+
+  <div class="quiz-start" id="quiz-start">
+    <label for="quiz-subject">İmtahan fənni</label>
+    <select id="quiz-subject">
+      <option value="math">Riyaziyyat</option>
+      <option value="az">Azərbaycan dili</option>
+      <option value="english">İngilis dili</option>
+    </select>
+
+    <div class="quiz-info">
+      <span>📚 5 sual</span>
+      <span>⏱️ Vaxt məhdudiyyəti yoxdur</span>
+      <span>🎯 Hər düzgün cavab 1 bal</span>
+    </div>
+
+    <button class="btn-primary" id="quiz-start-btn">
+      Sınağa başla
+    </button>
+  </div>
+
+  <div id="quiz-area" class="quiz-area" hidden>
+    <div class="quiz-top">
+      <span id="quiz-progress">Sual 1 / 5</span>
+      <span id="quiz-score-live">0 düzgün</span>
+    </div>
+
+    <div class="quiz-progress-track">
+      <div id="quiz-progress-bar"></div>
+    </div>
+
+    <h3 id="quiz-question"></h3>
+    <div id="quiz-options" class="quiz-options"></div>
+
+    <div class="quiz-actions">
+      <button class="btn-primary" id="quiz-next-btn" disabled>
+        Növbəti sual
+      </button>
+    </div>
+  </div>
+
+  <div id="quiz-result" class="quiz-result" hidden>
+    <div class="quiz-result-icon">🏆</div>
+    <h3>Sınaq tamamlandı!</h3>
+    <div class="quiz-final-score" id="quiz-final-score">0 / 5</div>
+    <p id="quiz-message"></p>
+    <button class="btn-primary" id="quiz-retry-btn">
+      Yenidən sınaqdan keç
+    </button>
+  </div>
+</section>
+
 
     <!-- Orta Reklam Yeri -->
     <div class="ad-slot ad-mid" id="ad-mid-banner">
